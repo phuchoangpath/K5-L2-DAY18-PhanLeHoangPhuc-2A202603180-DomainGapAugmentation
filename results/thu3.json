@@ -1,0 +1,88 @@
+{
+  "name": "thu3",
+  "seed": 0,
+  "config": {
+    "note": "Giữ tập dữ liệu thu2 và bật augmentation đơn giản (fliplr, HSV, scale, translate) để đo riêng tác động.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "scale": 0.3,
+      "translate": 0.1
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 81,
+  "labels": "85efe17b594e",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 17,
+        "fp": 10,
+        "ap50": 55.4,
+        "recall": 65.4,
+        "precision": 63.0
+      },
+      "car": {
+        "support": 99,
+        "tp": 62,
+        "fp": 17,
+        "ap50": 75.2,
+        "recall": 62.6,
+        "precision": 78.5
+      },
+      "all": {
+        "support": 125,
+        "tp": 79,
+        "fp": 27,
+        "ap50": 65.3,
+        "recall": 63.2,
+        "precision": 74.5
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 95.5,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 97.9,
+        "precision": 100.0
+      }
+    }
+  }
+}

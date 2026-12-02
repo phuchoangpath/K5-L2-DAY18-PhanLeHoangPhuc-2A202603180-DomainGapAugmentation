@@ -1,0 +1,98 @@
+{
+  "name": "thu5",
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp mosaic, mixup với FDA, tăng 800 iterations, imgsz 640 và giảm freeze xuống 5 để tối ưu AP50.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "scale": 0.4,
+      "translate": 0.1,
+      "mosaic": 0.8,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_person": 2,
+      "paste_car": 1,
+      "blur": 0.8,
+      "jpeg": 35
+    },
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 5
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 100
+  },
+  "device": "0",
+  "train_seconds": 168,
+  "labels": "85efe17b594e",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 12,
+        "fp": 10,
+        "ap50": 48.5,
+        "recall": 46.2,
+        "precision": 54.5
+      },
+      "car": {
+        "support": 99,
+        "tp": 71,
+        "fp": 32,
+        "ap50": 76.7,
+        "recall": 71.7,
+        "precision": 68.9
+      },
+      "all": {
+        "support": 125,
+        "tp": 83,
+        "fp": 42,
+        "ap50": 62.6,
+        "recall": 66.4,
+        "precision": 66.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 2,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 91.7
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 3,
+        "ap50": 99.9,
+        "recall": 100.0,
+        "precision": 94.1
+      }
+    }
+  }
+}

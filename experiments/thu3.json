@@ -1,0 +1,22 @@
+{
+  "note": "Giữ tập dữ liệu thu2 và bật augmentation đơn giản (fliplr, HSV, scale, translate) để đo riêng tác động.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "scale": 0.3,
+    "translate": 0.1
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
