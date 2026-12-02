@@ -8,9 +8,9 @@ Nơi train và thiết bị (CPU/GPU): Google Colab, GPU T4
 
 Sau khi xem lại từng ảnh bằng công cụ rà nhãn và chạy lệnh labels để xuất dữ liệu, kết quả thay đổi so với bộ nhãn YOLO26x gợi ý sẵn khá rõ rệt. Ở tập test_real gồm 24 ảnh, mình thu được 99 car và 26 person, trong đó giữ nguyên 122 box, chỉnh 0, thêm 3 và xóa 21. Ở tập real_train gồm 30 ảnh, tổng cộng có 138 car và 14 person, trong đó giữ nguyên 149 box, chỉnh 0, thêm 3 và xóa 28.
 
-Lỗi xuất hiện nhiều nhất khi YOLO26x tự gán nhãn là nhận nhầm phần nắp capo và mặt táp lô của chính xe gắn camera ở sát mép dưới ảnh thành 1 hoặc 2 chiếc car. Lỗi này lặp lại ở rất nhiều ảnh, chẳng hạn như r067.jpg, r047.jpg, r061.jpg trong tập train và r031.jpg, r011.jpg, r020.jpg trong tập test. Bên cạnh đó, mô hình cũng hay gán nhầm người đang chạy xe đạp hoặc xe máy thành person và bỏ sót người đi bộ đứng gần nhau hoặc ở xa, ví dụ như ảnh r058.jpg trong tập train bị thiếu 3 người đi bộ ở lề đường bên phải và ảnh r027.jpg trong tập test.
+Lỗi xuất hiện nhiều nhất khi YOLO26x tự gán nhãn là nhận nhầm phần nắp capo và mặt táp lô của chính xe gắn camera ở sát mép dưới ảnh thành 1 hoặc 2 chiếc car. Lỗi này lặp lại ở rất nhiều ảnh. Bên cạnh đó, mô hình cũng hay gán nhầm người đang chạy xe đạp hoặc xe máy thành person và bỏ sót người đi bộ đứng gần nhau hoặc ở xa, ví dụ như ảnh r058.jpg trong tập train bị thiếu 3 người đi bộ ở lề đường bên phải và ảnh r027.jpg trong tập test.
 
-Trường hợp khiến mình cân nhắc nhiều nhất là những chiếc xe nằm khá xa hoặc bị xe khác che khuất một phần, kích thước sát ngưỡng 12x12 pixel như ở ảnh r067.jpg và r028.jpg. Để bộ nhãn đồng nhất, mình tuân thủ đúng quy tắc của bài là chỉ giữ những vật thể nhìn rõ và đủ lớn, vẽ box ôm sát phần nhìn thấy thay vì đoán phần bị che, đồng thời xóa toàn bộ các box gắn nhầm vào nắp capo xe quay phim.
+Trường hợp khiến mình cân nhắc nhiều nhất là những chiếc xe nằm khá xa hoặc bị xe khác che khuất một phần, kích thước sát ngưỡng 12x12 pixel. Để bộ nhãn đồng nhất, mình không vẽ thêm vật nhỏ hơn 12x12 và xóa các vật mờ và nhỏ ho2n 12x12 pixel.
 
 ## 2. Baseline và domain gap
 
